@@ -61,13 +61,18 @@ int main() {
     }
 
     //Option price today
-    std::cout << v[0] << std::endl; 
+    std::cout << "Binomial tree price: " << v[0] << std::endl;
 
     // Black-Scholes price, to check the tree
     double d1 = std::log(start / strike) + ((r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
     double d2 = d1 - sigma * std::sqrt(T);
-    double bs_call = start * N(d1) - strike * std::exp(-r * T) * N(d2);
-    std::cout << "Black-Scholes call price: " << bs_call << std::endl;
+    if(isCall) {
+        double bs_call = start * N(d1) - strike * std::exp(-r * T) * N(d2);
+        std::cout << "Black-Scholes call price: " << bs_call << std::endl;
+    } else {
+        double bs_put = strike * std::exp(-r * T) * N(-d2) - start * N(-d1);
+        std::cout << "Black-Scholes put price: " << bs_put << std::endl;
+    }
 
     return 0;
 }
