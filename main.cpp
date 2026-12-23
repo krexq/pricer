@@ -25,8 +25,10 @@ int main() {
     double u = std::exp(sigma * std::sqrt(T / n));
     double d = 1.0 / u;
 
+    double growth = std::exp(r * T / n);
+
     // Risk-neutral probability of an up move, need d < 1+r < u
-    p = (1 + r - d)/(u - d);
+    p = (growth - d)/(u - d);
     if(p < 0 || p > 1) {
         std::cout << "error - p invalid";
         return 1;
@@ -47,8 +49,8 @@ int main() {
     
     //Step back to today: weighted average, discounted by one step
     for(int i = 0; i < n; i++) {
-        for(int j = 0; j < n-i; j++) {
-            v[j] = (p*v[j+1] + (1-p)*v[j])/(1+r);
+        for(int j = 0; j < n - i; j++) {
+            v[j] = (p * v[j + 1] + (1 - p) * v[j]) / growth;
         }
     }
 
