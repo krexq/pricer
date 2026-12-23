@@ -22,8 +22,8 @@ The program asks for these inputs, in this order:
 | Input | Meaning | Example |
 |---|---|---|
 | type | 1 for a call, 0 for a put | 1 |
-| start | stock price today | 100 |
-| strike | strike price | 100 |
+| S | stock price today | 100 |
+| K | strike price | 100 |
 | n | number of steps | 1000 |
 | sigma | yearly volatility, as a decimal | 0.2 |
 | T | time to expiry, in years | 1 |

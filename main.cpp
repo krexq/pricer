@@ -13,8 +13,8 @@ double N(double x) {
 int main() {
     // Read inputs
     bool isCall;
-    double start;
-    double strike;
+    double S;
+    double K;
     int n;
     double sigma;
     double T;
@@ -24,8 +24,8 @@ int main() {
 
     std::cout << "1 for call or 0 for put?" << std::endl;
     std::cin >> isCall;
-    std::cout << "start\n" "strike\n" "n\n" "sigma\n" "T\n" "r\n";
-    std::cin >> start >> strike >> n >> sigma >> T >> r;
+    std::cout << "S\n" "K\n" "n\n" "sigma\n" "T\n" "r\n";
+    std::cin >> S >> K >> n >> sigma >> T >> r;
 
     // Calculate u and d based on volatility and time
     double u = std::exp(sigma * std::sqrt(T / n));
@@ -44,11 +44,11 @@ int main() {
 
     // Option payoff at each final stock price (k = number of up moves)
     for(int k = 0; k <= n; k++) {
-        double final_price = start * std::pow(u, k) * std::pow(d, n - k);
+        double final_price = S * std::pow(u, k) * std::pow(d, n - k);
         if (isCall) {
-            payoff = std::max(final_price - strike, 0.0);
+            payoff = std::max(final_price - K, 0.0);
         } else {
-            payoff = std::max(strike - final_price, 0.0);
+            payoff = std::max(K - final_price, 0.0);
         }
         v[k] = payoff;
     }
@@ -64,13 +64,13 @@ int main() {
     std::cout << "Binomial tree price: " << v[0] << std::endl;
 
     // Black-Scholes price, to check the tree
-    double d1 = std::log(start / strike) + ((r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
+    double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
     double d2 = d1 - sigma * std::sqrt(T);
     if(isCall) {
-        double bs_call = start * N(d1) - strike * std::exp(-r * T) * N(d2);
+        double bs_call = S * N(d1) - K * std::exp(-r * T) * N(d2);
         std::cout << "Black-Scholes call price: " << bs_call << std::endl;
     } else {
-        double bs_put = strike * std::exp(-r * T) * N(-d2) - start * N(-d1);
+        double bs_put = K * std::exp(-r * T) * N(-d2) - S * N(-d1);
         std::cout << "Black-Scholes put price: " << bs_put << std::endl;
     }
 
