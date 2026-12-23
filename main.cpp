@@ -4,6 +4,12 @@
 #include <algorithm>
 #include <cmath>
 
+// Standard normal Cumulative Distribution Function (N(x)): 
+// area under the bell curve to the left of x
+double N(double x) {
+    return 0.5 * std::erfc(-x / std::sqrt(2.0)); 
+}
+
 int main() {
     // Read inputs
     bool isCall;
@@ -56,6 +62,12 @@ int main() {
 
     //Option price today
     std::cout << v[0] << std::endl; 
-    
+
+    // Black-Scholes price, to check the tree
+    double d1 = std::log(start / strike) + ((r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
+    double d2 = d1 - sigma * std::sqrt(T);
+    double bs_call = start * N(d1) - strike * std::exp(-r * T) * N(d2);
+    std::cout << "Black-Scholes call price: " << bs_call << std::endl;
+
     return 0;
 }
